@@ -1,0 +1,15 @@
+project/SystemAnalysisAcademy/
+├── index.html
+├── courses.html
+├── tests.html
+├──about.html
+├──script.js
+├──tests.js
+├── components/
+│   ├── header.html
+│   └── footer.html
+├── scripts/
+│   └── main.js
+└── styles/
+    └── style.css
+Вот мой адрес

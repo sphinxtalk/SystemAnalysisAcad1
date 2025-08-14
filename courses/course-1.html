@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Системный анализ с нуля — Курс</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <style>
+    /* ===== Course 2025 look, built on your design system ===== */
+
+    .page-wrap {
+      padding-top: var(--header-height);
+      padding-bottom: var(--footer-height);
+    }
+
+    .breadcrumbs {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 18px 0 12px;
+    }
+    .breadcrumbs a { color: var(--brand); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    /* Gradient ring card (modern 2025) */
+    .hero {
+      border: 1px solid transparent;
+      background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        var(--gradient) border-box;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.15;
+      margin: 6px 0 8px;
+      letter-spacing: .2px;
+    }
+    .hero-sub {
+      color: var(--muted);
+      margin-top: -4px;
+    }
+
+    .meta-row {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+      margin-top: 14px;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+      background: color-mix(in oklab, var(--surface) 92%, var(--brand) 8%);
+      color: var(--text);
+      font-weight: 600; font-size: 13px;
+    }
+    .chip.level {
+      background: color-mix(in oklab, var(--surface) 92%, var(--brand-2) 8%);
+    }
+    .status-badge {
+      margin-left: auto;
+      font-size: 13px; font-weight: 700; letter-spacing: .2px;
+      padding: 8px 12px; border-radius: 999px;
+      border: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+      background: color-mix(in oklab, var(--surface) 90%, var(--muted) 10%);
+      color: var(--muted);
+      transition: background .25s ease, color .25s ease;
+    }
+    .status-badge.in_progress {
+      background: color-mix(in oklab, var(--surface) 85%, var(--accent) 15%);
+      color: var(--accent);
+    }
+    .status-badge.done {
+      background: color-mix(in oklab, var(--surface) 85%, var(--brand) 15%);
+      color: var(--brand);
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    .btn {
+      appearance: none; cursor: pointer;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-weight: 700; font-size: 14px;
+      border: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform .06s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff; border-color: transparent;
+    }
+    .btn.primary:hover { filter: saturate(110%) brightness(1.02); }
+    .btn.ok {
+      background: color-mix(in oklab, var(--brand) 65%, var(--brand-2) 35%);
+      color: #fff; border-color: transparent;
+    }
+    .btn.ghost {
+      background: color-mix(in oklab, var(--surface) 96%, transparent);
+      color: var(--muted);
+    }
+    .btn.ghost:hover {
+      color: var(--text);
+      background: color-mix(in oklab, var(--surface) 92%, transparent);
+    }
+
+    /* Layout */
+    .grid {
+      display: grid; gap: 24px; grid-template-columns: 1fr;
+      margin-top: 24px;
+    }
+    @media (min-width: 980px) {
+      .grid { grid-template-columns: 1.6fr .9fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid color-mix(in oklab, var(--text) 8%, transparent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+    }
+    .card h2 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      margin: 0 0 12px;
+    }
+    .card + .card { margin-top: 16px; }
+
+    /* Lists */
+    .list {
+      margin: 0; padding-left: 18px;
+    }
+    .list li { margin-bottom: 6px; }
+
+    /* Sticky aside */
+    .sticky {
+      position: sticky;
+      top: calc(var(--header-height) + 16px);
+      align-self: start;
+    }
+
+    /* Links */
+    a.link {
+      color: var(--brand);
+      font-weight: 600;
+    }
+    a.link:hover { text-decoration: underline; }
+
+    /* Micro divider */
+    .micro {
+      height: 1px;
+      background: color-mix(in oklab, var(--text) 8%, transparent);
+      margin: 12px 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-badge"></span>
+        <span>Путь аналитика</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a class="link" href="../courses.html#sa-path-app">Курсы</a></li>
+          <li><a class="link" href="../about.html#about">О программе</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-wrap">
+    <div class="breadcrumbs">
+      <a href="../index.html#sa-path-app">Назад к пути</a> / Системный анализ с нуля
+    </div>
+
+    <section class="hero">
+      <h1>Системный анализ с нуля</h1>
+      <p class="hero-sub">Базовый курс на 4 недели для уверенного старта в профессии.</p>
+
+      <div class="meta-row">
+        <span class="chip">🗓 4 нед.</span>
+        <span class="chip level">📈 Начальный</span>
+        <span id="statusBadge" class="status-badge">⚪ Не начат</span>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn ghost" href="../index.html#sa-path-app">← Назад</a>
+        <button id="startBtn" class="btn">Начать</button>
+        <button id="doneBtn" class="btn primary">Отметить «Готово»</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div>
+        <div class="card">
+          <h2>Описание</h2>
+          <p>Введение в системный анализ: что такое система, как мыслить компонентами и связями, как собирать и формализовать требования.</p>
+        </div>
+
+        <div class="card">
+          <h2>Цели</h2>
+          <ul class="list">
+            <li>Понять роль системного анализа в работе.</li>
+            <li>Освоить базовые понятия: система, границы, стейкхолдеры.</li>
+            <li>Научиться собирать, структурировать и проверять требования.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Программа</h2>
+          <ol class="list">
+            <li>Неделя 1 — Системное мышление.</li>
+            <li>Неделя 2 — Требования и интервью.</li>
+            <li>Неделя 3 — Модели и диаграммы.</li>
+            <li>Неделя 4 — Трейсабилити и документирование.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Материалы</h2>
+          <div class="micro"></div>
+          <ul class="list">
+            <li><a class="link" href="../videos/sa_intro.mp4" target="_blank">Видео: Введение</a></li>
+            <li><a class="link" href="../docs/sa_glossary.pdf" target="_blank">PDF: Глоссарий</a></li>
+            <li><a class="link" href="../docs/requirements_quality_checklist.pdf" target="_blank">Чек-лист требований</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Практика</h2>
+          <ul class="list">
+            <li>Опишите систему: цель, границы, акторы.</li>
+            <li>Соберите 10–15 требований и разнесите по типам.</li>
+            <li>Нарисуйте BPMN-диаграмму процесса.</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="sticky">
+        <div class="card">
+          <h2>Прогресс и тест</h2>
+          <p class="lead">Отметьте статус после изучения материалов.</p>
+          <ul class="list">
+            <li><a class="link" href="../quiz/sa_basics.html" target="_blank">Тест по основам</a></li>
+          </ul>
+          <div class="btn-row">
+            <button id="markInProgress" class="btn">В процессе</button>
+            <button id="markDone" class="btn ok">Готово</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer style="height:var(--footer-height)"></footer>
+
+  <script>
+    (function(){
+      const STORAGE_KEY = 'saPathProgressV1';
+      const STEP_ID = 1;
+
+      const statusBadge = document.getElementById('statusBadge');
+      const startBtn = document.getElementById('startBtn');
+      const doneBtn = document.getElementById('doneBtn');
+      const markInProgress = document.getElementById('markInProgress');
+      const markDone = document.getElementById('markDone');
+
+      function getAll(){
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+        catch(e){ return {}; }
+      }
+      function getStatus(){
+        const all = getAll();
+        return all[STEP_ID] || 'not_started';
+      }
+      function setStatus(status){
+        const all = getAll();
+        all[STEP_ID] = status;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        render(status);
+      }
+      function label(status){
+        if (status === 'done') return '🟢 Пройдено';
+        if (status === 'in_progress') return '🟡 В процессе';
+        return '⚪ Не начат';
+      }
+      function render(status){
+        statusBadge.textContent = label(status);
+        statusBadge.classList.remove('done','in_progress');
+        if (status === 'done') statusBadge.classList.add('done');
+        if (status === 'in_progress') statusBadge.classList.add('in_progress');
+
+        // CTA visibility
+        if (startBtn) startBtn.style.display = status === 'not_started' ? '' : 'none';
+        if (doneBtn) doneBtn.style.display = status === 'done' ? 'none' : '';
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        render(getStatus());
+        if (startBtn) startBtn.addEventListener('click', () => setStatus('in_progress'));
+        if (doneBtn) doneBtn.addEventListener('click', () => setStatus('done'));
+        if (markInProgress) markInProgress.addEventListener('click', () => setStatus('in_progress'));
+        if (markDone) markDone.addEventListener('click', () => setStatus('done'));
+      });
+    })();
+  </script>
+</body>
+</html>

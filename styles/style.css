@@ -1,0 +1,296 @@
+/* ========== Design system ========== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+  --brand: #2b6cf6;
+  --brand-2: #7b5cf6;
+  --accent: #ff7a18;
+  --text: #111827;
+  --muted: #6b7280;
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 12px 30px rgba(24,39,75,.08);
+  --shadow-sm: 0 6px 18px rgba(24,39,75,.06);
+  --gradient: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 55%, var(--accent) 110%);
+  --header-height: 70px;  /* подгони под реальную высоту шапки */
+  --footer-height: 80px;  /* подгони под реальную высоту футера */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --bg: #0c1222;
+    --surface: #0f1528;
+    --shadow: 0 12px 30px rgba(0,0,0,.35);
+    --shadow-sm: 0 6px 18px rgba(0,0,0,.25);
+  }
+}
+
+/* ========== Base ========== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; border-radius: var(--radius-sm); }
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, 92%); margin-inline: auto; }
+.section { padding: 64px 0; }
+.section h2 { font-size: clamp(24px, 4vw, 36px); margin-bottom: 12px; }
+.section p.lead { color: var(--muted); max-width: 760px; }
+
+/* ========== Header/Nav ========== */
+header.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in oklab, var(--surface) 86%, transparent);
+  backdrop-filter: saturate(120%) blur(10px);
+  border-bottom: 1px solid color-mix(in oklab, var(--text) 8%, transparent);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 0;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px;
+  font-size: 18px;
+}
+.brand-badge {
+  width: 28px; height: 28px; border-radius: 8px; background: var(--gradient);
+  box-shadow: var(--shadow-sm);
+}
+.nav ul {
+  list-style: none; display: flex; gap: 20px; padding: 0; margin: 0; align-items: center;
+}
+.nav a.link {
+  padding: 8px 12px; border-radius: 10px; color: var(--muted); font-weight: 600;
+  transition: all .25s ease;
+}
+.nav a.link:hover { color: var(--text); background: color-mix(in oklab, var(--surface) 94%, transparent); }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 16px; border-radius: 12px; font-weight: 700; border: 1px solid transparent;
+  transition: transform .15s ease, box-shadow .3s ease, background .3s ease, border-color .3s ease;
+  cursor: pointer; text-align: center;
+}
+.btn-primary {
+  background: var(--gradient); color: white; box-shadow: var(--shadow);
+}
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--text);
+  border-color: color-mix(in oklab, var(--brand) 30%, var(--text) 10%);
+}
+.btn-outline:hover { background: color-mix(in oklab, var(--brand) 12%, transparent); }
+
+/* Mobile nav */
+.nav-toggle { display: none; }
+@media (max-width: 880px) {
+  .nav ul { display: none; }
+  .nav-toggle { display: inline-flex; align-items: center; gap: 8px; }
+  .mobile-menu {
+    display: none; position: absolute; inset: 60px 0 auto 0; background: var(--surface);
+    border-bottom: 1px solid color-mix(in oklab, var(--text) 8%, transparent);
+    box-shadow: var(--shadow-sm); padding: 12px 4%;
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a { display: block; padding: 12px 10px; border-radius: 10px; color: var(--muted); font-weight: 600; }
+  .mobile-menu a:hover { background: color-mix(in oklab, var(--surface) 94%, transparent); color: var(--text); }
+}
+
+/* ========== Hero ========== */
+.hero {
+  position: relative; padding: 72px 0 36px;
+  background:
+    radial-gradient(1200px 360px at 50% -120px, color-mix(in oklab, var(--brand) 14%, transparent), transparent),
+    linear-gradient(180deg, color-mix(in oklab, var(--brand) 4%, transparent), transparent);
+}
+.hero-wrap { display: grid; gap: 22px; text-align: center; }
+.hero h1 {
+  font-size: clamp(28px, 6vw, 48px); line-height: 1.12; letter-spacing: -.02em; font-weight: 800;
+}
+.hero .gradient {
+  background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p { color: var(--muted); font-size: clamp(16px, 2.6vw, 18px); }
+.hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+
+/* ========== Grids & cards ========== */
+.grid { display: grid; gap: 18px; }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 960px) { .grid.cols-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .grid.cols-3, .grid.cols-2 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface); border: 1px solid color-mix(in oklab, var(--text) 8%, transparent);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .3s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.card h3 { margin-bottom: 6px; font-size: 18px; }
+.card p { color: var(--muted); }
+
+/* ========== Sections ========== */
+.features .card-icon {
+  width: 40px; height: 40px; border-radius: 10px; background: var(--gradient); margin-bottom: 10px;
+}
+.courses .meta { display: flex; gap: 10px; color: var(--muted); font-size: 14px; }
+.courses .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.tag {
+  padding: 6px 10px; background: color-mix(in oklab, var(--brand) 12%, transparent);
+  color: var(--text); border-radius: 999px; font-size: 13px; font-weight: 600;
+}
+
+/* Testimonials */
+.testimonial { display: grid; gap: 10px; }
+.testimonial .who { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gradient); }
+
+/* CTA band */
+.cta-band {
+  background: var(--gradient); color: white; border-radius: var(--radius);
+  padding: 22px; display: grid; gap: 10px; text-align: center;
+}
+
+/* Footer */
+footer.site-footer {
+  margin-top: 0; /* убираем отступ, чтобы не мешал */
+  padding: 28px 0;
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--text) 8%, transparent);
+  color: var(--muted);
+  text-align: center;
+}
+
+
+/* ========== Animations ========== */
+[data-animate] { opacity: 0; transform: translateY(3px); transition: opacity 0.9s ease, transform 0.9s ease; }
+[data-animate].in { opacity: 5; transform: translateY(0); }
+.header {
+  background-color: #f8f8f8;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.main-nav .nav-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.main-nav .nav-list li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  padding: 8px 12px;
+  transition: color 0.3s;
+}
+
+/* меню: базовая раскладка */
+.main-nav .nav-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+
+[data-animate] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-animate].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  min-height: calc(100vh - var(--header-height) - var(--footer-height));
+}
+
+/* === Path (ступени курсов) === */
+.sa-path { background:#0f1115; color:#e6e9ef; border:1px solid #222639; border-radius:12px; padding:16px; margin:18px 0; }
+.sa-path-title { font-weight:700; font-size:18px; }
+.sa-path-kpis { display:flex; gap:16px; flex-wrap:wrap; color:#8b90a0; margin:8px 0; }
+.sa-progress { height:10px; background:#222639; border-radius:999px; overflow:hidden; }
+.sa-progress-fill { height:100%; width:0; background:linear-gradient(90deg,#6aa6ff,#9cc8ff); transition:width .3s ease; }
+.sa-path-actions { margin-top:10px; }
+.sa-steps { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+
+.sa-step { display:grid; grid-template-columns:auto 1fr auto; gap:12px 16px; align-items:center;
+  background:#151822; border:1px solid #2b3150; border-radius:10px; padding:12px; }
+.sa-step-num { width:28px; height:28px; border-radius:50%; background:#222639; display:flex; align-items:center; justify-content:center; font-weight:700; color:#9cc8ff; }
+.sa-step-title { font-weight:600; }
+.sa-step-meta { display:flex; gap:10px; color:#8b90a0; font-size:12px; margin-top:4px; }
+.sa-step-status { font-weight:600; min-width:120px; text-align:right; }
+.sa-step-actions { grid-column: 2 / -1; display:flex; gap:8px; flex-wrap:wrap; }
+
+.sa-step.done { opacity:.65; }
+.sa-step.in_progress .sa-step-num { background:#20314b; color:#b7d0ff; }
+.sa-step.done .sa-step-num { background:#173426; color:#b8f9db; }
+
+.sa-btn { background:#1e2438; color:#e6e9ef; border:1px solid #2b3150; padding:6px 10px; border-radius:8px; font-size:13px; cursor:pointer; transition:border-color .2s; }
+.sa-btn:hover { border-color:#6aa6ff; }
+.sa-btn.ok { background:#173426; border-color:#245e3f; color:#b8f9db; }
+.sa-btn.sa-ghost { background:transparent; border-style:dashed; color:#8b90a0; }
+
+@media (max-width:720px){
+  .sa-step { grid-template-columns:auto 1fr; }
+  .sa-step-status { grid-column: 2; text-align:left; }
+  .sa-step-actions { grid-column: 1 / -1; }
+}
+
+/* Подсветка карточки при переходе из ступени */
+.sa-path-highlight { box-shadow: 0 0 0 3px rgba(106,166,255,.35); transition: box-shadow .3s ease; }
+
+/* Стили карточек */
+
+.course-card {
+  display: block;
+  background: var(--surface);
+  padding: 20px;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}

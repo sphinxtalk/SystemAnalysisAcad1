@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тесты — System Analysis Academy</title>
+  <link rel="stylesheet" href="styles/style.css"/>
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <main class="container">
+    <section class="section" data-animate>
+      <h2>Проверь свои знания</h2>
+      <p class="lead">Ответь на вопросы и узнай свой результат.</p>
+
+      <!-- Здесь вставляем блоки заданий -->
+      <div class="task-list">
+        <!-- Single choice -->
+        <div class="task card">
+          <h3>Выберите правильный ответ</h3>
+          <p>Какая диаграмма используется для моделирования бизнес‑процессов?</p>
+          <label><input type="radio" name="q1" value="a"> Use Case Diagram</label><br>
+          <label><input type="radio" name="q1" value="b"> BPMN</label><br>
+          <label><input type="radio" name="q1" value="c"> ER‑диаграмма</label>
+        </div>
+
+        <!-- Multiple choice -->
+        <div class="task card">
+          <h3>Выберите все правильные ответы</h3>
+          <p>Что относится к нефункциональным требованиям?</p>
+          <label><input type="checkbox" name="q2" value="a"> Время отклика системы</label><br>
+          <label><input type="checkbox" name="q2" value="b"> UI‑макет страницы входа</label><br>
+          <label><input type="checkbox" name="q2" value="c"> Безопасность данных</label>
+        </div>
+
+        <!-- Fill-in-the-blank -->
+        <div class="task card">
+          <h3>Заполните пропуск</h3>
+          <p>Основная задача системного аналитика — это <input type="text" name="q3" placeholder="Ваш ответ...">.</p>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="checkAnswers()">Проверить ответы</button>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="script.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>
